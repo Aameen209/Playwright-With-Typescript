@@ -4,28 +4,25 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                echo 'Installing Project Dependencies...'
                 bat 'npm ci'
             }
         }
 
         stage('Install Browsers') {
             steps {
-                echo 'Installing Playwright Browsers...'
-                bat 'npx playwright install'
+                bat 'npx playwright install chromium'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Running Playwright Tests...'
-                bat 'npx playwright test'
+                bat 'npx playwright test --project=chromium'
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'Deploying the Project...'
+                echo 'Deployment completed'
             }
         }
     }

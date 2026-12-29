@@ -1,0 +1,25 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building the Project...'
+                bat 'npm ci'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Running Playwright Tests...'
+                bat 'npx playwright test'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying the Project...'
+            }
+        }
+    }
+}
